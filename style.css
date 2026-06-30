@@ -1,0 +1,59 @@
+:root {
+    --bg-main: #0a0a0f;
+    --panel-bg: rgba(20, 20, 28, 0.8);
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+    --font: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg-main); color: var(--text); font-family: var(--font); height: 100vh; overflow: hidden; }
+
+.app-container { display: flex; flex-direction: column; height: 100%; padding: 10px; gap: 10px; }
+.glass-panel { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; backdrop-filter: blur(10px); }
+.scrollable { overflow-y: auto; }
+.scrollable::-webkit-scrollbar { width: 6px; }
+.scrollable::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* Navbar */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+.brand { font-size: 1.2rem; font-weight: bold; }
+.brand span { color: var(--accent); }
+.transport-controls, .export-controls { display: flex; gap: 10px; align-items: center; }
+.time-display { font-family: monospace; font-size: 1.1rem; color: #10b981; background: #000; padding: 5px 10px; border-radius: 4px; }
+
+/* Buttons & Inputs */
+.btn { background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid var(--border); padding: 8px 16px; border-radius: 6px; cursor: pointer; transition: 0.2s; font-weight: 500; }
+.btn:hover { background: rgba(255,255,255,0.1); }
+.btn-primary { background: var(--accent); border: none; width: 100%; padding: 12px; margin-top: 15px; }
+.btn-primary:hover { background: var(--accent-hover); }
+
+textarea { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 6px; resize: vertical; font-family: inherit; margin-bottom: 15px; }
+.control-group { margin-bottom: 15px; }
+.control-group label { display: block; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 5px; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+/* Layout */
+.main-workspace { display: flex; flex: 1; gap: 10px; overflow: hidden; }
+.sidebar { width: 320px; padding: 20px; display: flex; flex-direction: column; }
+.center-stage { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+/* Report & Visuals */
+.report-panel { margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 6px; font-size: 0.9rem; }
+.report-panel p { margin-bottom: 5px; color: var(--text-dim); }
+.report-panel span { color: var(--text); font-weight: bold; }
+.hidden { display: none; }
+
+.visualizer-container { height: 150px; display: flex; flex-direction: column; position: relative; }
+canvas { width: 100%; flex: 1; background: #000; border-radius: 0 0 8px 8px; }
+.panel-header { padding: 8px 12px; font-size: 0.8rem; text-transform: uppercase; color: var(--text-dim); font-weight: bold; border-bottom: 1px solid var(--border); }
+
+/* Table */
+.note-viewer-container { flex: 1; display: flex; flex-direction: column; }
+table { width: 100%; border-collapse: collapse; font-family: monospace; font-size: 0.85rem; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+th { color: var(--text-dim); position: sticky; top: 0; background: var(--bg-main); z-index: 10; }
+tr:hover { background: rgba(255,255,255,0.02); }

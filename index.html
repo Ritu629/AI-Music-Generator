@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinity AI Composer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/midi-writer-js@2.1.4/build/browser.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="navbar glass-panel">
+            <div class="brand">🎼 MelodyGen <span>Infinity</span></div>
+            <div class="transport-controls">
+                <button id="btnPlay" class="btn">▶ Play</button>
+                <button id="btnPause" class="btn">⏸ Pause</button>
+                <button id="btnStop" class="btn">⏹ Stop</button>
+                <div class="time-display" id="timeDisplay">00:00</div>
+            </div>
+            <div class="export-controls">
+                <button id="btnExportAudio" class="btn btn-outline">🎧 Audio</button>
+                <button id="btnExportMidi" class="btn btn-outline">🎵 MIDI</button>
+                <button id="btnExportJson" class="btn btn-outline">💾 Project</button>
+            </div>
+        </header>
+
+        <div class="main-workspace">
+            <aside class="sidebar glass-panel scrollable">
+                <h3>AI Composer</h3>
+                <textarea id="promptInput" rows="5" placeholder="e.g., 'Epic fantasy battle' or 'Relaxing piano beside the ocean'"></textarea>
+                
+                <div class="control-group">
+                    <label>Creativity (Humanization)</label>
+                    <input type="range" id="ctrlCreativity" min="0" max="100" value="50">
+                </div>
+                
+                <button id="btnGenerate" class="btn btn-primary">Generate Composition</button>
+
+                <div id="aiReport" class="report-panel hidden">
+                    <h4>AI Analysis Report</h4>
+                    <p><strong>Genre:</strong> <span id="repGenre">-</span></p>
+                    <p><strong>Mood:</strong> <span id="repMood">-</span></p>
+                    <p><strong>Key:</strong> <span id="repKey">-</span></p>
+                    <p><strong>Tempo:</strong> <span id="repBpm">-</span> BPM</p>
+                    <p><strong>Structure:</strong> Intro, Verse, Chorus, Outro</p>
+                </div>
+            </aside>
+
+            <main class="center-stage">
+                <div class="visualizer-container glass-panel">
+                    <div class="panel-header">Master Output Analyzer</div>
+                    <canvas id="visualizerCanvas"></canvas>
+                </div>
+
+                <div class="note-viewer-container glass-panel scrollable">
+                    <div class="panel-header">Generated Matrix (Note Inspector)</div>
+                    <table id="noteTable">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Track</th>
+                                <th>Note</th>
+                                <th>Duration</th>
+                                <th>Velocity</th>
+                            </tr>
+                        </thead>
+                        <tbody id="noteTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="musicTheory.js"></script>
+    <script src="aiComposer.js"></script>
+    <script src="audioEngine.js"></script>
+    <script src="exportEngine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
